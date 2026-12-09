@@ -66,29 +66,39 @@ public class Expedition {
 
     public void run(){
 
-        Site selectedSite = null;
+        Geologist geologist = null;
 
         for(Researcher member : members){
-            if (member instanceof Geologist geologist){
-                selectedSite = geologist.chooseSite(sites,200);
-                if (selectedSite==null){
-                    relocate();
-                    selectedSite = geologist.chooseSite(sites,200);
-                }
+            if (member instanceof Geologist found){
+                geologist= found;
                 break;
+
             }
         }
 
-        if (selectedSite==null){
-            System.out.println("не удалось выбрать участок.");
+        if (geologist==null){
+            System.out.println("В команде нет геолога.");
             return;
         }
-        for (Researcher member : members){
-            member.work(selectedSite, this);
+        ArrayList<Site> remaining = new ArrayList<>(sites);
+        Site selectedSite = geologist.chooseSite(remaining, 200);
+        if (selectedSite == null){
+            relocate();
+            remaining = new ArrayList<>(sites);
+            selectedSite = geologist.chooseSite(remaining, 200);
+
         }
-        System.out.println("Собрано образцов: "+ samples.size());
+        while (selectedSite != null) {
+            System.out.println("Новый участок. Толщина льда: " + selectedSite.getIceThickness() + " м.");
 
+            for (Researcher member : members) {
+                member.work(selectedSite, this);}
 
+            remaining.remove(selectedSite);
+            selectedSite = geologist.chooseSite(remaining, 200);
+
+        }
+        System.out.println("Собрано образцов: " + samples.size());
     }
 
     public void tryElectrodes(Site testSite) {
