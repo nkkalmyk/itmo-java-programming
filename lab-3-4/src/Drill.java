@@ -1,4 +1,26 @@
+import java.util.Objects;
+
 public class Drill {
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Drill drill = (Drill) o;
+        return working == drill.working && power == drill.power;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(working, power);
+    }
+
+    @Override
+    public String toString() {
+        return "Drill{" +
+                "working=" + working +
+                ", power=" + power +
+                '}';
+    }
+
     private boolean working = true;
     private int power;
 
@@ -11,10 +33,6 @@ public class Drill {
 
     public boolean isWorking() {
         return working;
-    }
-
-    public int getPower() {
-        return power;
     }
 
     public void breakDown() {

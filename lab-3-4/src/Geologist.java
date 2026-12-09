@@ -23,10 +23,10 @@ public class Geologist extends Researcher{
         }
         if (sample.type() == RockType.PRECAMBRIAN || (sample.type() == RockType.UPPER_LAYER && sample.hasRemains())){
             exp.addSample(sample);
-            System.out.println(getName() + "сохранил образец"+ sample.type());
+            System.out.println(getName() + " сохранил образец: " + sample.type());
 
         }else {
-            System.out.println(getName() + "отложил образец"+ sample.type());
+            System.out.println(getName() + " отложил образец: "+ sample.type());
         }
 
     }

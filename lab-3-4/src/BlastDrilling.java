@@ -8,7 +8,19 @@ public class BlastDrilling implements DrillingMethod {
             throw new DrillingFailedException("Не хватает заряда");
 
         }
+        if (Math.random() < 0.20){
+            drill.breakDown();
+            throw new DrillingFailedException("Бур сломался во время работы!");
+        }
+        if (site.hasRemains()){
+            site.widenBorehole();
+            System.out.println("Найдены органические остатки. Скважину расширили для отбора образца.");
+        }
         int depth = site.getIceThickness() +1;
         return new Sample(site.getRock(), depth, site.hasRemains());
+
+
+
+
     }
 }

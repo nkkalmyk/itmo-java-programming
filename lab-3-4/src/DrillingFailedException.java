@@ -4,7 +4,7 @@ public class DrillingFailedException extends Exception{
     }
     @Override
     public String getMessage(){
-        return "Бурение не вышло:" + super.getMessage();
+        return "Бурение не вышло: " + super.getMessage();
     }
 
 
