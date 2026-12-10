@@ -4,7 +4,7 @@ public class ElectrodeMelting implements DrillingMethod {
         if (!drill.isWorking()) {
             throw new DrillingFailedException("Бур сломан");
         }
-        int requiredPower = 10 + site.getIceThickness() / 5;
+        int requiredPower = 5 + site.getIceThickness() / 5;
         if (!drill.usePower(requiredPower)) {
             throw new DrillingFailedException("Толщина льда: " + site.getIceThickness() + " м. Для плавления нужно " + requiredPower + " единиц заряда.");
 

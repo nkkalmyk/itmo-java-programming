@@ -18,7 +18,7 @@ public class Engineer extends Researcher{
             try {
                 Sample sample = exp.getMethod().drill(site, exp.getDrill());
                 site.setCore(sample);
-                System.out.println(getName() + " добыл образец " + sample.depth() + " м.");
+                System.out.println(getName() + " добыл образец на глубине " + sample.depth() + " м.");
                 return;
             } catch (DrillingFailedException e){
                 System.out.println(e.getMessage());
@@ -32,7 +32,7 @@ public class Engineer extends Researcher{
                     return;
                 }
                 drill.repair();
-                System.out.println(getName() + "починил бур и пробует снова.");
+                System.out.println(getName() + " починил бур и пробует снова.");
 
 
 
